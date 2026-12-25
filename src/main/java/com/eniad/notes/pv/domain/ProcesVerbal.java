@@ -76,6 +76,12 @@ public class ProcesVerbal {
     @OrderBy("ligneFichier")
     private List<LignePv> lignes = new ArrayList<>();
 
+    @Column(name = "revision_notes", nullable = false)
+private long revisionNotes;
+
+@Column(name = "revision_deliberee", nullable = false)
+private long revisionDeliberee;
+
     protected ProcesVerbal() {
         // JPA
     }
@@ -103,6 +109,75 @@ public class ProcesVerbal {
         return ligne;
     }
 
+    /**
+     * Passe le PV au statut DELIBERE apres une deliberation reussie.
+     */
+    /**
+ * Passe le PV au statut DELIBERE.
+ *
+ * Une nouvelle deliberation est autorisee uniquement
+ * si les notes ont ete modifiees depuis la derniere deliberation.
+ */
+public void marquerDelibere() {
+
+    if (verrouille) {
+        throw new IllegalStateException(
+                "Impossible de deliberer un PV verrouille."
+        );
+    }
+
+    if (statut == StatutPv.IMPORTE || statut == StatutPv.VERIFIE) {
+
+        // Premiere deliberation autorisee.
+
+    } else if (statut == StatutPv.DELIBERE) {
+
+        if (revisionNotes <= revisionDeliberee) {
+            throw new IllegalStateException(
+                    "Impossible de re-deliberer : aucune modification des notes."
+            );
+        }
+
+    } else {
+
+        throw new IllegalStateException(
+                "Impossible de deliberer un PV au statut : " + statut
+        );
+    }
+
+    this.statut = StatutPv.DELIBERE;
+
+    // Enregistrer la version des notes qui vient d'etre deliberée.
+    this.revisionDeliberee = this.revisionNotes;
+}
+
+/**
+ * Signale une modification reelle d'une note.
+ */
+public void enregistrerModificationNote() {
+
+    if (verrouille) {
+        throw new IllegalStateException(
+                "Impossible de modifier les notes d'un PV verrouille."
+        );
+    }
+
+    if (statut == StatutPv.PUBLIE || statut == StatutPv.DEFINITIF) {
+        throw new IllegalStateException(
+                "Impossible de modifier les notes d'un PV publie ou definitif."
+        );
+    }
+
+    this.revisionNotes++;
+}
+
+public long getRevisionNotes() {
+    return revisionNotes;
+}
+
+public long getRevisionDeliberee() {
+    return revisionDeliberee;
+}
     public Long getId() { return id; }
     public String getAnneeUniversitaire() { return anneeUniversitaire; }
     public String getFiliereCode() { return filiereCode; }
