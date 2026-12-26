@@ -64,6 +64,10 @@ public class ProcesVerbal {
     @Column(name = "verrouille", nullable = false)
     private boolean verrouille;
 
+    // Nombre de modifications réelles des notes du PV
+    @Column(name = "revision_notes", nullable = false)
+    private long revisionNotes = 0;
+
     /** Import Digit Round d'origine ; null pour une saisie. */
     @Column(name = "import_id", updatable = false)
     private Long importId;
@@ -103,6 +107,11 @@ public class ProcesVerbal {
         return ligne;
     }
 
+    // Incrémenter la révision après une modification réelle d'une note
+    public void enregistrerModificationNote() {
+        this.revisionNotes++;
+    }
+
     public Long getId() { return id; }
     public String getAnneeUniversitaire() { return anneeUniversitaire; }
     public String getFiliereCode() { return filiereCode; }
@@ -115,6 +124,7 @@ public class ProcesVerbal {
     public StatutPv getStatut() { return statut; }
     public LocalDate getDateLimiteReclamation() { return dateLimiteReclamation; }
     public boolean isVerrouille() { return verrouille; }
+    public long getRevisionNotes() { return revisionNotes; }
     public Long getImportId() { return importId; }
     public List<LignePv> getLignes() { return Collections.unmodifiableList(lignes); }
 }

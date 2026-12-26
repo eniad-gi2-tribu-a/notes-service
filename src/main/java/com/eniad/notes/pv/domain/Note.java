@@ -60,4 +60,16 @@ public class Note {
     public String getResultatSource() { return resultatSource; }
     public String getResultatCalcule() { return resultatCalcule; }
     public BigDecimal getPointsJury() { return pointsJury; }
+
+    // Modifier la valeur de la note
+    public void modifierValeur(BigDecimal nouvelleValeur) {
+        if (nouvelleValeur == null
+                || nouvelleValeur.compareTo(BigDecimal.ZERO) < 0
+                || nouvelleValeur.compareTo(BigDecimal.valueOf(20)) > 0) {
+            throw new IllegalArgumentException(
+                    "La note doit être comprise entre 0 et 20");
+        }
+
+        this.valeur = nouvelleValeur;
+    }
 }
