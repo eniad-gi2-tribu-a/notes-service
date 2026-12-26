@@ -1,6 +1,8 @@
+
 package com.eniad.notes.pv.repository;
 
 import com.eniad.notes.pv.domain.ProcesVerbal;
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;
@@ -12,4 +14,17 @@ public interface ProcesVerbalRepository extends JpaRepository<ProcesVerbal, Long
             String objetElp, String anneeUniversitaire, short session, String numeroPv);
 
     Optional<ProcesVerbal> findByImportId(Long importId);
+
+    /**
+     * Recupere un PV avec ses lignes.
+     * Les notes seront chargees separement par Hibernate.
+     */
+    @EntityGraph(attributePaths = {"lignes"})
+    Optional<ProcesVerbal> findAvecLignesEtNotesById(Long id);
+
+    /**
+     * Recupere un PV avec ses lignes.
+     */
+    @EntityGraph(attributePaths = {"lignes"})
+    Optional<ProcesVerbal> findAvecLignesById(Long id);
 }

@@ -18,6 +18,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
+import jakarta.persistence.OrderBy;
 
 /** Un etudiant d'un PV ; (pv, etudiantNumero) est unique. */
 @Entity
@@ -62,6 +63,10 @@ public class LignePv {
     @BatchSize(size = 50)
     private List<Note> notes = new ArrayList<>();
 
+    @OneToMany(mappedBy = "ligne", cascade = CascadeType.ALL, orphanRemoval = true)
+@OrderBy("moduleCode ASC")
+private List<ResultatModuleEntity> resultatsModules = new ArrayList<>();
+
     protected LignePv() {
         // JPA
     }
@@ -83,6 +88,30 @@ public class LignePv {
         return note;
     }
 
+public ResultatModuleEntity ajouterResultatModule(
+        String moduleCode,
+        BigDecimal moyenne,
+        BigDecimal coefficient,
+        String decision) {
+
+    ResultatModuleEntity resultat = new ResultatModuleEntity(
+            this,
+            moduleCode,
+            moyenne,
+            coefficient,
+            decision
+    );
+
+    resultatsModules.add(resultat);
+    return resultat;
+}
+
+/**
+ * Supprime les anciens resultats des modules avant une nouvelle deliberation.
+ */
+public void supprimerResultatsModules() {
+    resultatsModules.clear();
+}
     public Long getId() { return id; }
     public ProcesVerbal getPv() { return pv; }
     public Integer getLigneFichier() { return ligneFichier; }
@@ -94,4 +123,39 @@ public class LignePv {
     public BigDecimal getMoyenneRecalculee() { return moyenneRecalculee; }
     public String getResultatCalcule() { return resultatCalcule; }
     public List<Note> getNotes() { return Collections.unmodifiableList(notes); }
+
+  public List<ResultatModuleEntity> getResultatsModules() {
+    return Collections.unmodifiableList(resultatsModules);
+}
+
+/**
+ * Enregistre la moyenne et le resultat calcules par P3.
+ */
+public void enregistrerDeliberation(
+        BigDecimal moyenneRecalculee,
+        String resultatCalcule) {
+
+    this.moyenneRecalculee = Objects.requireNonNull(moyenneRecalculee);
+    this.resultatCalcule = Objects.requireNonNull(resultatCalcule);
+}
+
+
+/**
+ * Modifie une note existante a partir de son code element.
+ */
+public boolean modifierNote(
+        String elementCode,
+        BigDecimal nouvelleValeur) {
+
+    Note note = notes.stream()
+            .filter(n -> n.getElementCode().equals(elementCode))
+            .findFirst()
+            .orElseThrow(() -> new IllegalArgumentException(
+                    "Aucune note trouvee pour l'element : " + elementCode
+            ));
+
+    return note.modifierValeur(nouvelleValeur);
+}
+
+
 }
