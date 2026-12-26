@@ -1,3 +1,39 @@
+server:
+  port: 8083
+  config:
+    import: optional:file:.env[.properties]
 spring:
   application:
     name: notes-service
+  datasource:
+    url: jdbc:postgresql://localhost:5433/notes_db
+    username:  ${POSTGRES_USER}
+    password:  ${POSTGRES_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  batch:
+    job:
+      enabled: false   # importPvJob est lance a chaque depot (ImportPvJobLauncher), jamais au demarrage
+  mvc:
+    problemdetails:
+      enabled: true   # erreurs au format Problem Details (RFC 9457), comme le contrat
+  servlet:
+    multipart:
+      # Le conteneur refuse au-dela (413) ; ImportService refait le controle.
+      max-file-size: ${eniad.import.taille-max-ko}KB
+      max-request-size: ${eniad.import.taille-max-ko}KB
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${KEYCLOAK_ISSUER_URI:http://localhost:8080/realms/eniad}
+
+eniad:
+  import:
+    taille-max-ko: 1024
+  deliberation:
+    seuil-validation: 12
+    seuil-eliminatoire: 5
+    seuil-compensation-semestre: 10

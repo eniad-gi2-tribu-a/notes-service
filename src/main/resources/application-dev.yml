@@ -1,0 +1,4 @@
+spring:
+  flyway:
+    # Migrations communes, plus les donnees de dev (db/dev), jamais chargees hors du profil dev.
+    locations: classpath:db/migration,classpath:db/dev

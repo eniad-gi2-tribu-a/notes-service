@@ -5,19 +5,20 @@ target/
 !**/src/test/**/target/
 
 ### STS ###
-.apt_generated
+.apt_generated/
 .classpath
 .factorypath
 .project
-.settings
+.settings/
 .springBeans
-.sts4-cache
+.sts4-cache/
 
 ### IntelliJ IDEA ###
-.idea
+.idea/
 *.iws
 *.iml
 *.ipr
+out/
 
 ### NetBeans ###
 /nbproject/private/
@@ -31,3 +32,14 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### AI & Local ###
+CLAUDE.md
+docs/
+
+### Logs, Env & OS ###
+*.log
+.env
+.env.*
+.DS_Store
+Thumbs.db
