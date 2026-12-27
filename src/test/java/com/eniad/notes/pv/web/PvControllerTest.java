@@ -1,40 +1,35 @@
 
 package com.eniad.notes.pv.web;
-
-import com.eniad.notes.config.SecurityConfig;
-import com.eniad.notes.pv.domain.ProcesVerbal;
-import com.eniad.notes.pv.domain.SourcePv;
-import com.eniad.notes.pv.service.DeliberationService;
-import com.eniad.notes.pv.service.PvService;
+import java.math.BigDecimal;
+import java.time.Instant;
+import java.time.LocalDate;
+import java.util.List;
 
 import org.junit.jupiter.api.Test;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
+import static org.mockito.Mockito.when;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.oauth2.jwt.JwtDecoder;
+import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
-
-import java.time.LocalDate;
-
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.verifyNoInteractions;
-import static org.mockito.Mockito.when;
-
-import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.jwt;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
-import org.springframework.test.context.ActiveProfiles;
 
+import com.eniad.notes.config.SecurityConfig;
+import com.eniad.notes.pv.domain.ProcesVerbal;
 import com.eniad.notes.pv.dto.AnomalieDeliberationDto;
 import com.eniad.notes.pv.service.AnomalieDeliberationService;
-
-import java.math.BigDecimal;
-import java.time.Instant;
-import java.util.List;
+import com.eniad.notes.pv.service.DeliberationService;
+import com.eniad.notes.pv.service.DecisionJuryService;
+import com.eniad.notes.pv.service.PvService;
 
 @ActiveProfiles("test")
 
@@ -52,27 +47,30 @@ class PvControllerTest {
     @MockitoBean
     DeliberationService deliberationService;
 
-    
+
    @MockitoBean
     AnomalieDeliberationService anomalieService;
 
     @MockitoBean
+    DecisionJuryService decisionJuryService;
+
+    @MockitoBean
     JwtDecoder jwtDecoder;
 
-    // Utilisateur ayant le rôle SCOLARITE
+    // Utilisateur ayant le rÃ´le SCOLARITE
     private static org.springframework.test.web.servlet.request.RequestPostProcessor scolarite() {
         return jwt()
                 .jwt(j -> j.claim("preferred_username", "scolarite1"))
                 .authorities(new SimpleGrantedAuthority("ROLE_SCOLARITE"));
     }
 
-    // Utilisateur ayant le rôle ENSEIGNANT
+    // Utilisateur ayant le rÃ´le ENSEIGNANT
     private static org.springframework.test.web.servlet.request.RequestPostProcessor enseignant() {
         return jwt()
                 .authorities(new SimpleGrantedAuthority("ROLE_ENSEIGNANT"));
     }
 
-    // Création d'un PV de test
+    // CrÃ©ation d'un PV de test
     private static ProcesVerbal creerPv() {
         return ProcesVerbal.depuisDigitRound(
                 1L,
@@ -199,5 +197,3 @@ void enseignantNePeutPasConsulterLesAnomalies() throws Exception {
     verifyNoInteractions(anomalieService);
 }
 }
-
-

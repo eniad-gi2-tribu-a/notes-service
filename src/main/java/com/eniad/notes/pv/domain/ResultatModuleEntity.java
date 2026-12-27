@@ -1,5 +1,7 @@
 package com.eniad.notes.pv.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -71,6 +73,7 @@ public class ResultatModuleEntity {
         return id;
     }
 
+    @JsonIgnore
     public LignePv getLigne() {
         return ligne;
     }

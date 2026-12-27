@@ -1,5 +1,7 @@
 package com.eniad.notes.pv.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -54,6 +56,7 @@ public class Note {
     }
 
     public Long getId() { return id; }
+    @JsonIgnore
     public LignePv getLigne() { return ligne; }
     public String getElementCode() { return elementCode; }
     public BigDecimal getValeur() { return valeur; }
@@ -102,7 +105,7 @@ public boolean modifierValeur(BigDecimal nouvelleValeur) {
 
     this.valeur = nouvelleValeur;
 
-    // L'ancien resultat de calcul n'est plus à jour.
+    // L'ancien resultat de calcul n'est plus Ã  jour.
     this.resultatCalcule = null;
 
     return true;

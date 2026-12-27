@@ -22,9 +22,16 @@ public class PvService {
      * Recupere un PV avec toutes ses lignes et les notes associees.
      */
     public ProcesVerbal recupererParId(Long id) {
-        return pvRepository.findAvecLignesEtNotesById(id)
-                .orElseThrow(() -> new PvNotFoundException(id));
+    ProcesVerbal pv = pvRepository.findAvecLignesEtNotesById(id)
+            .orElseThrow(() -> new PvNotFoundException(id));
+
+    for (var ligne : pv.getLignes()) {
+        ligne.getNotes().size();
+        ligne.getResultatsModules().size();
     }
+
+    return pv;
+}
 
     /**
      * Recupere la liste de tous les PV.
