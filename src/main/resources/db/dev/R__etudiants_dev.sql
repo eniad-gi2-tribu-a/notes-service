@@ -19,6 +19,22 @@ VALUES
     ('123458', 'Test', 'Etudiant2'),
     ('123459', 'Test', 'Etudiant3'),
     ('123460', 'Test', 'Etudiant4'),
-    ('123461', 'Test', 'Etudiant5')
+    ('123461', 'Test', 'Etudiant5'),
+    ('123462', 'Test', 'Etudiant6'),
+    ('123463', 'Test', 'Etudiant7'),
+    ('123464', 'Test', 'Etudiant8'),
+    ('123465', 'Test', 'Etudiant9'),
+    ('123466', 'Test', 'Etudiant10'),
+    ('123467', 'Test', 'Etudiant11'),
+    ('123468', 'Test', 'Etudiant12'),
+    ('123469', 'Test', 'Etudiant13'),
+    ('123470', 'Test', 'Etudiant14'),
+    ('123471', 'Test', 'Etudiant15'),
+    ('123472', 'Test', 'Etudiant16'),
+    ('123473', 'Test', 'Etudiant17'),
+    ('123474', 'Test', 'Etudiant18'),
+    ('123475', 'Test', 'Etudiant19'),
+    ('123476', 'Test', 'Etudiant20'),
+    ('123477', 'Test', 'Etudiant21')
 ON CONFLICT (numero) DO NOTHING;
 

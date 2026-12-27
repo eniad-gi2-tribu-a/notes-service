@@ -1,11 +1,12 @@
 
 package com.eniad.notes.pv.repository;
 
-import com.eniad.notes.pv.domain.ProcesVerbal;
+import java.util.Optional;
+
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import java.util.Optional;
+import com.eniad.notes.pv.domain.ProcesVerbal;
 
 public interface ProcesVerbalRepository extends JpaRepository<ProcesVerbal, Long> {
 
@@ -27,4 +28,5 @@ public interface ProcesVerbalRepository extends JpaRepository<ProcesVerbal, Long
      */
     @EntityGraph(attributePaths = {"lignes"})
     Optional<ProcesVerbal> findAvecLignesById(Long id);
+
 }
