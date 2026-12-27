@@ -1,14 +1,20 @@
 server:
   port: 8083
+
+spring:
+  profiles:
+    active: dev
+
   config:
     import: optional:file:.env[.properties]
-spring:
+
   application:
     name: notes-service
+
   datasource:
     url: jdbc:postgresql://localhost:5433/notes_db
-    username:  ${POSTGRES_USER}
-    password:  ${POSTGRES_PASSWORD}
+    username: ${POSTGRES_USER}
+    password: ${POSTGRES_PASSWORD}
   jpa:
     hibernate:
       ddl-auto: validate

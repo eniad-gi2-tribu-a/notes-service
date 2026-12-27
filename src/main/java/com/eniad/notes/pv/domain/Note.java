@@ -1,5 +1,7 @@
 package com.eniad.notes.pv.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -54,10 +56,58 @@ public class Note {
     }
 
     public Long getId() { return id; }
+    @JsonIgnore
     public LignePv getLigne() { return ligne; }
     public String getElementCode() { return elementCode; }
     public BigDecimal getValeur() { return valeur; }
     public String getResultatSource() { return resultatSource; }
     public String getResultatCalcule() { return resultatCalcule; }
     public BigDecimal getPointsJury() { return pointsJury; }
+
+
+
+/**
+ * Enregistre le resultat calcule par la deliberation.
+ */
+public void enregistrerResultatCalcule(String resultatCalcule) {
+    this.resultatCalcule = Objects.requireNonNull(resultatCalcule);
+}
+
+
+/**
+ * Modifie la valeur d'une note.
+ *
+ * La revision du PV augmente uniquement si la valeur change.
+ */
+public boolean modifierValeur(BigDecimal nouvelleValeur) {
+
+    Objects.requireNonNull(
+            nouvelleValeur,
+            "La nouvelle note ne peut pas etre nulle."
+    );
+
+    if (nouvelleValeur.compareTo(BigDecimal.ZERO) < 0
+            || nouvelleValeur.compareTo(BigDecimal.valueOf(20)) > 0) {
+
+        throw new IllegalArgumentException(
+                "La note doit etre comprise entre 0 et 20."
+        );
+    }
+
+    // Ne rien faire si la valeur est identique.
+    if (this.valeur != null
+            && this.valeur.compareTo(nouvelleValeur) == 0) {
+        return false;
+    }
+
+    // Informer le PV avant de modifier la note.
+    ligne.getPv().enregistrerModificationNote();
+
+    this.valeur = nouvelleValeur;
+
+    // L'ancien resultat de calcul n'est plus Ã  jour.
+    this.resultatCalcule = null;
+
+    return true;
+}
 }
