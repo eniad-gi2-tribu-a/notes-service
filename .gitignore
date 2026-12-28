@@ -43,3 +43,4 @@ docs/
 .env.*
 .DS_Store
 Thumbs.db
+/bin/

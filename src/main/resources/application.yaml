@@ -11,6 +11,12 @@ spring:
   application:
     name: notes-service
 
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JacksonJsonSerializer
+
   datasource:
     url: jdbc:postgresql://localhost:5433/notes_db
     username: ${POSTGRES_USER}

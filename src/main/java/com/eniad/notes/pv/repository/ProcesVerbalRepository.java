@@ -1,12 +1,19 @@
 
 package com.eniad.notes.pv.repository;
 
+
 import java.util.Optional;
+import com.eniad.notes.pv.domain.ProcesVerbal;
+
+//i changed the import 
+//import feign.Param;
+import org.springframework.data.repository.query.Param;
 
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 
-import com.eniad.notes.pv.domain.ProcesVerbal;
+import java.util.List;
 
 public interface ProcesVerbalRepository extends JpaRepository<ProcesVerbal, Long> {
 
@@ -29,4 +36,19 @@ public interface ProcesVerbalRepository extends JpaRepository<ProcesVerbal, Long
     @EntityGraph(attributePaths = {"lignes"})
     Optional<ProcesVerbal> findAvecLignesById(Long id);
 
+
+    //Redoublant need
+    List<ProcesVerbal> findByAnneeUniversitaireAndFiliereCode(
+            String anneeUniversitaire, String filiereCode);
+
+    
+    @Query("""
+            SELECT DISTINCT pv FROM ProcesVerbal pv
+            LEFT JOIN FETCH pv.lignes
+            WHERE pv.anneeUniversitaire = :annee
+              AND pv.filiereCode = :filiere
+            """)
+    List<ProcesVerbal> findAvecLignesEtResultatsByAnneeAndFiliere(
+            @Param("annee") String annee,
+            @Param("filiere") String filiere);
 }
