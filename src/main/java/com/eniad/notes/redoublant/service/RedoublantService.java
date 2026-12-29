@@ -1,5 +1,6 @@
 package com.eniad.notes.redoublant.service;
 
+import com.eniad.notes.integration.kafka.producer.RedoublantEventPublisher;
 import com.eniad.notes.pv.domain.LignePv;
 import com.eniad.notes.pv.domain.ProcesVerbal;
 import com.eniad.notes.pv.domain.ResultatModuleEntity;
